@@ -83,19 +83,7 @@
 
 <div xml:lang="lat" type="edition" n="urn:cts:latinLit:phi0474.phi039.perseus-lat2"> 
    <head rend="align(center)"> <abbr>M.<expan> <ex>Marci</ex> </expan> </abbr> Tvlli Ciceronis Brvtvs</head>
-   <div type="textpart" subtype="section" xml:base="urn:cts:latinLit:phi0474.phi039.perseus-lat2" n="sigla" >
-      <head rend="align(center)">SIGLA</head>
-      <p> <hi rend="italic">F </hi>= codex Florentinus Magliabecchianus</p> 
-      <p> <hi rend="italic">B</hi> = cod. Ottobonianus 1592</p> 
-      <p> <hi rend="italic">O</hi> = cod. Ottobonianus 2057 <hi rend="italic">O</hi>2 = vetus corrector</p> 
-      <p> <hi rend="italic">G</hi> = cod. Neapolitanus iv B 43</p> 
-      <p> <hi rend="italic">H </hi>= cod. Neapolitanus iv B 36</p> 
-      <p> <hi rend="italic">M</hi> = cod. Mutinensis vi D 6</p> 
-      <p> <hi rend="italic">L </hi>= consensus codicum <hi rend="italic">FBOGHM</hi> </p> 
-      <p> <hi rend="italic">N </hi>= Venetus prior (Ellendt) Nannianus</p> 
-      <p> <hi rend="italic">D </hi>= Parisinus 7704</p> 
-      <p> <hi rend="italic">codd. dett. </hi>=codices inferioris notae, sive omnes sive plures</p>
-      <p> <hi rend="italic">vulg. </hi>= vulgata lectio</p></div>
+   
 
 <div type="textpart" subtype="section" xml:base="urn:cts:latinLit:phi0474.phi039.perseus-lat2" n="1"> <p rend="align(indent)"> <milestone n="1" unit="chapter"/>Cum e Cilicia decedens Rhodum venissem et eo mihi de Q. Hortensi morte esset adlatum, opinione omnium maiorem animo cepi dolorem. Nam et amico amisso cum consuetudine iucunda tum multorum officiorum coniunctione me privatum videbam et interitu talis auguris dignitatem nostri conlegi deminutam dolebam; qua in cogitatione et cooptatum me ab eo in conlegium recordabar, in quo iuratus iudicium dignitatis meae fecerat, et inauguratum ab eodem, ex quo augurum institutis in parentis eum loco colere debebam. </p> </div> 
 
