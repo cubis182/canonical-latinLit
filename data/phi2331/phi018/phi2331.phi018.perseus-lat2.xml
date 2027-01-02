@@ -51,14 +51,20 @@
                 <refState unit="section"/>
             </refsDecl>
             
-        </encodingDesc>
+                <refsDecl xml:id="CTS">
+                  <citeStructure match="/TEI/text/body" use="@xml:base">
+                    <citeStructure unit="chapter" delim=":" match="div/div[@subtype='chapter']" use="@n"/>
+                  </citeStructure>
+                </refsDecl>
+</encodingDesc>
         <profileDesc>
             <langUsage>
                 <language ident="lat">Latin</language>
                 <language ident="grc">Greek</language>
             </langUsage>
         </profileDesc>
-    <revisionDesc><change when="2016-11-20" who="Thibault Clérice">CapiTainS and Epidoc</change></revisionDesc></teiHeader> <text xml:lang="lat"> <body><div xml:lang="lat" type="edition" n="urn:cts:latinLit:phi2331.phi018.perseus-lat2">
+    <revisionDesc>
+      <change who="Charles Pletcher" when="2026-08-26">Add citeStructure refsDecl</change><change when="2016-11-20" who="Thibault Clérice">CapiTainS and Epidoc</change></revisionDesc></teiHeader> <text xml:lang="lat"> <body xml:base="urn:cts:latinLit:phi2331.phi018.perseus-lat2"><div xml:lang="lat" type="edition">
 <div type="textpart" n="1" subtype="chapter">
 <p>
 <milestone unit="section" n="1"/>
@@ -1262,7 +1268,7 @@ Cum quidam Ovinius Camillus senator antiquae familiae delicatissimus rebellare v
 <milestone unit="section" n="2"/>
 sponte reciperet. deinde ad senatum processit et timentem ac tantae conscientiae tabe confectum participem imperii appellavit, in Palatium recepit, convivio adhibuit, ornamentis imperialibus et
 <milestone unit="section" n="3"/>
-melioribus quam ipse utebatur»adfecit, et cum expeditio barbarica esset nuntiata, vel ipsum si vellet
+melioribus quam ipse utebatur adfecit, et cum expeditio barbarica esset nuntiata, vel ipsum si vellet
 <milestone unit="section" n="4"/>
 ire vel ut secum proficisceretur hortatus est. et cum ipse pedes iter faceret, illum invitavit ad laborem, quem post quinque milia cunctantem equo sedere iussit, cumque post duas mansiones equo etiam
 <milestone unit="section" n="5"/>

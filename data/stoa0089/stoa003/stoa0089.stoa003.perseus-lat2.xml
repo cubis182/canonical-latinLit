@@ -61,21 +61,28 @@
          <refsDecl n="TEI.2">
             <refState unit="card"/>
          </refsDecl>
-      </encodingDesc>
+            <refsDecl xml:id="CTS">
+              <citeStructure match="/TEI/text/body" use="@xml:base">
+                <citeStructure unit="poem" delim=":" match="div/div[@subtype='poem']" use="@n">
+                  <citeStructure unit="line" delim="." match="l" use="@n"/>
+                </citeStructure>
+              </citeStructure>
+            </refsDecl>
+</encodingDesc>
       <profileDesc>
          <langUsage>
             <language ident="lat">Latin</language>
          </langUsage>
       </profileDesc>
       <revisionDesc>
+        <change who="Charles Pletcher" when="2026-08-26">Add citeStructure refsDecl</change>
          <change who="Thibault Clerice" when="2015-12-03">Bumped URN after CTS and Epidoc conversion.</change>
       </revisionDesc>
    </teiHeader>
-   <text>
-      <body>
+   <text xml:lang="lat">
+      <body xml:base="urn:cts:latinLit:stoa0089.stoa003.perseus-lat2">
          <div xml:lang="lat"
-              type="edition"
-              n="urn:cts:latinLit:stoa0089.stoa003.perseus-lat2">
+              type="edition">
             <pb n="v.2.p.124"/>                     
             <div type="textpart" n="pr" subtype="poem">
                
@@ -561,7 +568,7 @@
                <l n="440">et iuvenem spretae laniatum fraude novercae </l>
                <l n="441">non sine Circaeis Latonia reddidit herbis.</l>
                <l n="442">Cretaque, si verax narratur fabula, vidit</l>
-               <l n="443">Minoum rupto puerum prodire sepulchrο,</l>
+               <l n="443">Minoum rupto puerum prodire sepulchro,</l>
                <l n="444">quem senior vates avium clangore repertum</l>
                <l n="445">gramine restituit : mirae nam munere sortis </l>
                <l n="446">dulcia mella necem, vitam dedit horridus anguis.</l>

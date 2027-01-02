@@ -59,17 +59,25 @@
          <refsDecl n="TEI.2">
             <refState unit="card"/>
          </refsDecl>
-      </encodingDesc>
+            <refsDecl xml:id="CTS">
+              <citeStructure match="/TEI/text/body" use="@xml:base">
+                <citeStructure unit="section" delim=":" match="div/div[@subtype='section']" use="@n"/>
+              </citeStructure>
+            </refsDecl>
+</encodingDesc>
       <profileDesc>
          <langUsage>
             <language ident="lat">Latin</language>
             <language ident="grc">Greek</language>
          </langUsage>
       </profileDesc>
-   </teiHeader>
-   <text>
-      <body>
-         <div xml:lang="lat" type="edition" n="urn:cts:latinLit:stoa0058.stoa023.perseus-lat1">
+      <revisionDesc>
+     <change who="Charles Pletcher" when="2026-08-26">Add citeStructure refsDecl</change>
+   </revisionDesc>
+</teiHeader>
+   <text xml:lang="lat">
+      <body xml:base="urn:cts:latinLit:stoa0058.stoa023.perseus-lat1">
+         <div xml:lang="lat" type="edition">
             <pb n="p.72"/>
             <head>contra Eutychen</head>
             <label n="opener">Anicii Manui Severini Boethii V.C. et inl. excons. ord. pathicii
@@ -144,7 +152,7 @@
                   quoniam substantiae omnes aut corporeae sunt aut incorporeae, dabimus definitionem
                   naturae substantias significanti huiusmodi: <milestone unit="loebline" n="25"/>
                   <q type="unspecified"> natura est uel quod facere uel quod pati possit.</q>
-                  <q type="unspecified"> Pati</q> Quidem ac i£ facere, ut omnia corporea atque
+                  <q type="unspecified"> Pati</q> Quidem ac facere, ut omnia corporea atque
                   corporeorum anima; haec enim in coi pore et a corpore et facit et patitur. <q
                      type="unspecified">Facere</q> uero tantum ut deus ceteraque diuina. Habes
                   igitur <milestone unit="loebline" n="30"/> definitionem eius quoque

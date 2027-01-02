@@ -75,21 +75,28 @@
          <refsDecl n="TEI.2">
             <refState unit="card"/>
          </refsDecl>
-      </encodingDesc>
+            <refsDecl xml:id="CTS">
+              <citeStructure match="/TEI/text/body" use="@xml:base">
+                <citeStructure use="@n" match="milestone[@unit='card']" n="chunk" delim=":"/>
+                <citeStructure unit="line" delim=":" match=".//l" use="@n"/>
+              </citeStructure>
+            </refsDecl>
+</encodingDesc>
         <profileDesc>
             <langUsage>
                 <language ident="lat">Latin</language>
             </langUsage>
         </profileDesc>
         <revisionDesc>
+          <change who="Charles Pletcher" when="2026-08-26">Add citeStructure refsDecl</change>
          <change who="gcrane" when="2009-01-01">tagging</change>
          <change when="2015-11-12" who="Thibault Clerice">New URN, Epidoc and CTS</change>
       </revisionDesc>
     </teiHeader>
 
-   <text n="Med.">
-      <body>
-         <div xml:lang="lat" type="edition" n="urn:cts:latinLit:phi1017.phi004.perseus-lat2">
+   <text xml:lang="lat" n="Med.">
+      <body xml:base="urn:cts:latinLit:phi1017.phi004.perseus-lat2">
+         <div xml:lang="lat" type="edition">
     
     
             <milestone n="1" unit="card"/>
@@ -673,7 +680,7 @@
                <l n="327">navita flatus optat et alto</l>
                <l n="328">rubicunda tremunt sipara velo. </l>
 
-               <l n="335">b«ne dissaepti foedera mundi </l>
+               <l n="335">bene dissaepti foedera mundi </l>
                <l n="336">traxit in unum Thessala pinus</l>
                <l n="337">iussitque pati verbera pontum,</l>
                <l n="338">partemque metus fieri nostri</l>
@@ -1252,7 +1259,7 @@
                <l n="687">trifidamque linguam exertat et quaerit quibus</l>
                <l n="688">mortifera veniat: carmine audito stupet</l>
                <l n="689">tumidumque nodis corpus aggestis plicat</l>
-               <l n="690">cogitque in orbεs. 'parva sunt' inquit 'mala </l>
+               <l n="690">cogitque in orbes. 'parva sunt' inquit 'mala </l>
                <l n="691">et vile telum est. ima quod tellus creat:</l>
                <l n="692">caelo petam venena, iam iam tempus est</l>
                <l n="693">aliquid movere fraude vulgari altius.</l>

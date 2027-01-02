@@ -83,7 +83,16 @@
             <refsDecl>
                 <refState unit="page"/>
             </refsDecl>
-        </encodingDesc>
+                <refsDecl xml:id="CTS">
+                  <citeStructure match="/TEI/text/body" use="@xml:base">
+                    <citeStructure unit="book" delim=":" match="div/div[@subtype='book']" use="@n">
+                      <citeStructure unit="chapter" delim="." match="div[@subtype='chapter']" use="@n">
+                        <citeStructure unit="section" delim="." match="div[@subtype='section']" use="@n"/>
+                      </citeStructure>
+                    </citeStructure>
+                  </citeStructure>
+                </refsDecl>
+</encodingDesc>
         <profileDesc>
             <langUsage default="false">
                 <language ident="lat">Latin</language>
@@ -92,6 +101,7 @@
             </langUsage>
         </profileDesc>
         <revisionDesc>
+          <change who="Charles Pletcher" when="2026-08-26">Add citeStructure refsDecl</change>
             <change when="2006" who="GRC">tagging</change>
             <change when="2014-08-01" who="Stella Dee">edited markup</change>
             <change who="Zach Himes" when="2015-11-16">Edited teiHeader, converted to TEI P5 and
@@ -101,8 +111,8 @@
         </revisionDesc>
     </teiHeader>
    <text xml:lang="lat">
-      <body>
-         <div n="urn:cts:latinLit:phi1002.phi001.perseus-lat2" type="edition" xml:lang="lat">
+      <body xml:base="urn:cts:latinLit:phi1002.phi001.perseus-lat2">
+         <div type="edition" xml:lang="lat">
             <div n="pr" type="textpart" subtype="book">
                 <head>M. Fabius Quintilianus Tryphoni suo salutem</head>
                 <div n="1" type="textpart" subtype="chapter">
@@ -1232,7 +1242,7 @@
                     <div n="17" type="textpart" subtype="section">
                         <p>
                         <reg>quid</reg> ? non E quoque I loco fuit? <hi rend="italic">
-                          Μenerva
+                          Menerva
                         </hi> et <hi rend="italic">leber</hi> et <hi rend="italic">magester</hi> et <hi rend="italic">
                            Diiove Victore </hi> non <hi rend="italic">
                            Diiovi Victori?
@@ -11741,9 +11751,13 @@
                             quas erit iudicatum, aut de gratia, quae testes corruperit, aut de
                             invidia aut de ignorantia, aut videndum, quid <note anchored="true" place="unspecified"> videndum quid, <hi rend="italic">
                               <name>Victor</name> : </hi>
-                           <milestone n="4" unit="section"/> inveniendum quod, <hi rend="italic">MSS.</hi>
+                           inveniendum quod, <hi rend="italic">MSS.</hi>
                         </note> causae
-                            postea accesserit. <reg>quorum</reg> si nihil erit, licet tamen dicere
+                            postea accesserit. </p>
+                    </div>
+                    <div n="4" type="textpart" subtype="section">
+                        <p>
+                        <reg>quorum</reg> si nihil erit, licet tamen dicere
                             multos iudiciorum casus ad inique pronuntiandum valere ideoque damnatum
                             Rutilium, absolutos Clodium atque Catilinam. <reg>rogandi</reg> etiam
                             iudices, ut rem potius intueantur ipsam, quam iuri iurando alieno suum
@@ -17387,10 +17401,14 @@
                                 <reg>cur</reg> autem brevem esse eam voluerit, nescio, cum idem
                             atque <note anchored="true" place="unspecified"> cum idem atque, <hi rend="italic">
                               <name>Halm</name> : </hi> cumidem ad quem, <hi rend="italic">A:</hi>
-                           <milestone n="105" unit="section"/> cuidem
+                           cuidem
                                 ad quem, <hi rend="italic">G;</hi> quidem at quam, <hi rend="italic">codd. litt.</hi>
                         </note> in eodem libro dicat fuisse in multis
-                            narrandi urbanitatem. <reg>paulo</reg> post ita finit, Catonis (ut ait)
+                            narrandi urbanitatem. </p>
+                    </div>
+                    <div n="105" type="textpart" subtype="section">
+                        <p>
+                        <reg>paulo</reg> post ita finit, Catonis (ut ait)
                             opinionem secutus, <hi rend="italic">
                            <reg>urbanus</reg> homo erit, cuius
                                 multa bene dicta responsaque erunt, et qui in sermonibus, circulis,

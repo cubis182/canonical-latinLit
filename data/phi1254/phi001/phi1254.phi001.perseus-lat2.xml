@@ -71,7 +71,16 @@
                 <refState unit="chapter" delim="."/>
                 <refState unit="section"/>
             </refsDecl>
-        </encodingDesc>
+                <refsDecl xml:id="CTS">
+                  <citeStructure match="/TEI/text/body" use="@xml:base">
+                    <citeStructure unit="book" delim=":" match="div/div[@subtype='book']" use="@n">
+                      <citeStructure unit="chapter" delim="." match="div[@subtype='chapter']" use="@n">
+                        <citeStructure unit="section" delim="." match="div[@subtype='section']" use="@n"/>
+                      </citeStructure>
+                    </citeStructure>
+                  </citeStructure>
+                </refsDecl>
+</encodingDesc>
 	<profileDesc>
 		<langUsage>
 			<language ident="lat">Latin</language>
@@ -79,6 +88,7 @@
 		</langUsage>
 	</profileDesc>
         <revisionDesc>
+          <change who="Charles Pletcher" when="2026-08-26">Add citeStructure refsDecl</change>
         	<change when="2024-07-01" who="Lisa Cerrato">Commented out TOC. Chapter headings were captured in place and this seems superfluous.</change>
         	<change when="2022-03-29" who="Alison Babeu">Updated header and bibliographic description</change>
         	<change when="2019-09-13" who="Aurélien Berra">Corrected errors</change>
@@ -89,8 +99,8 @@
 	</teiHeader>
 	
 	<text xml:lang="lat">
-		<body> 
-<div type="edition" n="urn:cts:latinLit:phi1254.phi001.perseus-lat2" xml:lang="lat"> 
+		<body xml:base="urn:cts:latinLit:phi1254.phi001.perseus-lat2"> 
+<div type="edition" xml:lang="lat"> 
 <!--<div type="textpart" n="capitula" subtype="book"> <pb xml:id="v1.p.xxxviii"/> 
 <div type="textpart" n="1sum" subtype="book"><head>Capitula Libri Primi <note><hi rend="italic">For variants see the chapters to which the headings belong. The headings are divided among the separate volumes.</hi></note> </head> 
 <div type="textpart" n="1" subtype="chapter"><head>I</head> <p>Quali proportione quibusque collectionibus Plutarchus ratiocinatum esse Pythagoram philosophum dixerit de comprehendenda corporis proceritate qua fuit Hercules, cum vitam inter homines viveret. <ref target="v1.p.2">2</ref> </p> </div> 
@@ -4551,7 +4561,7 @@
 <div type="textpart" n="10" subtype="section"><p> <foreign xml:lang="grc">σφυγμός</foreign> autem est intentio motus et remissio in corde et in arteria naturalis, non arbitraria. </p></div> 
 <div type="textpart" n="11" subtype="section"><p> Medicis autem veteribus oratione Graeca ita definitus est: <q><foreign xml:lang="grc">Σφυγμός ἐστιν διαστολή τε καὶ συστολὴ ἀπροαίρετος ἀρτηρίας καὶ καρδίας.</foreign></q> </p> </div></div> 
 <div type="textpart" n="11" subtype="chapter"><head>XI</head> 
-<div type="textpart" n="a" subtype="section"> <head>Argument</head> <p>Verba ex carminibus Furi Antiatis inscite a Cãesellio Vindice reprehensa; versusque ipsi in quibus ea verba sunt subscripti.</p></div> 
+<div type="textpart" n="a" subtype="section"> <head>Argument</head> <p>Verba ex carminibus Furi Antiatis inscite a Caesellio Vindice reprehensa; versusque ipsi in quibus ea verba sunt subscripti.</p></div> 
 <div type="textpart" n="1" subtype="section"><p>non hercle idem sentio cum Caesellio Vindice, grammatico, ut mea opinio est, hautquaquam inerudito. </p></div> 
 <div type="textpart" n="2" subtype="section"><p> Verum hoc tamen petulanter insciteque, quod Furium, veterem poetam, dedecorasse linguam Latinam scripsit huiuscemodi vocum <choice><corr>fictionibus</corr><sic>tictionibus</sic></choice> quae mihi quidem neque abhorrere a poetica facultate visae sunt neque dictu profatuque ipso taetrae aut insuaves esse, sicuti sunt quaedam alia ab inlustribus poetis ficta dure et rancide.</p> </div> 
 <div type="textpart" n="3" subtype="section"><p>Quae reprehendit autem Caesellius Furiana haec sunt: quod terram in lutum versam <q>lutescere</q> dixerit et tenebras in noctis modum factas <q>noctescere</q> et pristinas reciperare vires <q>virescere,</q> et quod ventus si <note>si <hi rend="italic">suggested by Hosius;</hi> caerulum cum, <hi rend="italic">Dziatzko.</hi></note> mare caerulum crispicans nitefacit <q>purpurat</q> dixerit, et opulentum fieri <q>opulescere.</q></p> <pb xml:id="v3.p.336"/> </div> 

@@ -68,7 +68,14 @@
             <editorialDecl>
                 <quotation marks="none"/>
             </editorialDecl>
-        </encodingDesc>	
+                <refsDecl xml:id="CTS">
+                  <citeStructure match="/TEI/text/body" use="@xml:base">
+                    <citeStructure unit="book" delim=":" match="div[@subtype='book']" use="@n">
+                      <citeStructure unit="line" delim="." match="l" use="@n"/>
+                    </citeStructure>
+                  </citeStructure>
+                </refsDecl>
+</encodingDesc>	
         <profileDesc>
             <langUsage>
                 <language ident="lat">Latin</language>
@@ -76,6 +83,7 @@
         </profileDesc>
         
         <revisionDesc>
+          <change who="Charles Pletcher" when="2026-08-26">Add citeStructure refsDecl</change>
             <change who="Lisa Cerrato" when="2019-09-08">readded indentation and removed quotation marks for tagging consistency. Irregularities may remain.</change>
            <change when="2015-12-01" who="Thibault Clérice"> Fixed numbering issue. Line numbering was probably made using l@n (by group of 5, starting from last point every time). It did not take l@n@part into account. Fixed. So some numbers did change </change>
            <change when="2015-08-14" who="Zach Himes">Converted from TEI edition at https://github.com/PerseusDL/canonical-latinLit/blob/master/data/phi0690/phi003/phi0690.phi003.perseus-lat1.xml Conversion involved: converting to CTS EpiDoc, converting div1 to div changed ldquo,rdquo,uuml,ouuml,iuml to corresponding correct characters. fixed gap at 12.732 </change>
@@ -103,8 +111,8 @@
         </revisionDesc>
     </teiHeader>
 <text xml:lang="lat" >
-    <body>
-        <div type="edition"  xml:lang="lat" n="urn:cts:latinLit:phi0690.phi003.perseus-lat2" subtype="book">
+    <body xml:base="urn:cts:latinLit:phi0690.phi003.perseus-lat2">
+        <div type="edition"  xml:lang="lat" subtype="book">
 <div n="1" type="textpart" subtype="book">
 <milestone ed="p" n="1" unit="card"/>
 <l n="1" rend="indent">Arma virumque cano, Troiae qui primus ab oris</l>
@@ -915,7 +923,7 @@
 <l n="10">Sed si tantus amor casus cognoscere nostros</l>
 <l n="11">et breviter Troiae supremum audire laborem,</l>
 <l n="12">quamquam animus meminisse horret, luctuque refugit,</l>
-<l n="13">incipiam.<milestone ed="P" unit="para"/>Fracti bello fatisque repulsi</l>
+<l n="13">incipiam. <milestone ed="P" unit="para"/>Fracti bello fatisque repulsi</l>
 <l n="14">ductores Danaum, tot iam labentibus annis,</l>
 <l n="15">instar montis equum divina Palladis arte</l>
 <l n="16">aedificant, sectaque intexunt abiete costas:</l>
@@ -1106,7 +1114,7 @@
 <milestone ed="p" n="195" unit="card"/>
 <l n="195" rend="indent">Talibus insidiis periurique arte Sinonis</l>
 <l n="196">credita res, captique dolis lacrimisque coactis,</l>
-<l n="197">quos neque Tydides, nec Larisaeus Achilles,</l>
+<l n="197">quos neque Tydides, nec <choice><orig>Larissaeus</orig><reg>Larisaeus</reg></choice> Achilles,</l>
 <l n="198">non anni domuere decem, non mille carinae.</l>
 <l n="199" rend="indent">Hic aliud maius miseris multoque tremendum</l>
 <l n="200">obicitur magis, atque improvida pectora turbat.</l>
@@ -5111,7 +5119,7 @@
 <l n="42">dicam acies actosque animis in funera reges</l>
 <l n="43">Tyrrhenamque manum totamque sub arma coactam</l>
 <l n="44">Hesperiam. Maior rerum mihi nascitur ordo,</l>
-<l n="45">maius opus moveo.<milestone ed="P" unit="para"/>Rex arva Latinus et urbes</l>
+<l n="45">maius opus moveo. <milestone ed="P" unit="para"/>Rex arva Latinus et urbes</l>
 <l n="46">iam senior longa placidas in pace regebat.</l>
 <l n="47">Hunc Fauno et nympha genitum Laurente Marica</l>
 <l n="48">accipimus, Fauno Picus pater isque parentem</l>
@@ -8890,7 +8898,7 @@
 <l n="401"><q rend="merge">ne cessa turbare metu atque extollere vires</q></l>
 <l n="402"><q rend="merge">gentis bis victae, contra premere arma Latini.</q></l>
 <l n="403"><q rend="merge">Nunc et Myrmidonum proceres Phrygia arma tremescunt,</q></l>
-<l n="404"><q rend="merge">nunc et Tydides et Larissaeus Achilles,</q></l>
+<l n="404"><q rend="merge">nunc et Tydides et <choice><orig>Larissaeus</orig><reg>Larisaeus</reg></choice> Achilles,</q></l>
 <l n="405"><q rend="merge">amnis et Hadriacas retro fugit Aufidus undas.</q></l>
 <l n="406"><q rend="merge">Vel cum se pavidum contra mea iurgia fingit</q></l>
 <l n="407"><q rend="merge">artificis scelus et formidine crimen acerbat.</q></l>

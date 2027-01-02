@@ -22,7 +22,7 @@
 				<respStmt>
 					<persName>Zach Himes</persName>
 					<orgName>Tufts University</orgName>
-					<resp>CTS and EpiDoc conversion</resp>
+					<resp>Digital Editor</resp>
 				</respStmt>
 				<funder n="org:NEH">National Endowment For The Humanities (NEH)</funder> 
 			</titleStmt>
@@ -58,19 +58,29 @@
 		</fileDesc>
 		
 <encodingDesc>
-	<refsDecl n="CTS">
-	<cRefPattern n="section" matchPattern="(\w+).(\w+)" replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div[@n='$1']/tei:div[@n='$2'])">
-	<p>This pointer pattern extracts speech and section.</p>
-	</cRefPattern>
-	<cRefPattern n="chapter" matchPattern="(\w+)" replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div[@n='$1'])">
-	<p>This pointer pattern extracts speech.</p>
-	</cRefPattern>
-			</refsDecl>
-			<refsDecl>
-				<refState unit="speech" delim="."/>
-				<refState unit="section"/>
-			</refsDecl>
-		</encodingDesc>
+<refsDecl n="CTS">
+<cRefPattern n="section" matchPattern="(\w+).(\w+)" replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div[@n='$1']/tei:div[@n='$2'])">
+<p>This pointer pattern extracts speech and section.</p>
+</cRefPattern>
+<cRefPattern n="chapter" matchPattern="(\w+)" replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div[@n='$1'])">
+<p>This pointer pattern extracts speech.</p>
+</cRefPattern>
+</refsDecl>
+	<refsDecl>
+	<refState unit="speech" delim="."/>
+	<refState unit="section"/>
+	</refsDecl>
+<refsDecl xml:id="CTS">
+	<citeStructure match="/TEI/text/body" use="@xml:base">
+	<citeStructure unit="speech" delim=":" match="div/div[@subtype='speech']" use="@n">
+	<citeStructure unit="section" delim="." match="div[@subtype='section']" use="@n" n="chunk"/>
+	</citeStructure>
+	</citeStructure>
+</refsDecl>
+</encodingDesc>		
+		
+			
+				
 		
 		<profileDesc>
 			<langUsage>
@@ -80,6 +90,7 @@
 		</profileDesc>
 		
 		<revisionDesc>
+		  <change who="Charles Pletcher" when="2026-08-26">Add citeStructure refsDecl</change>
 			<change when="2026-06" who="Lisa Cerrato">Updates to header and encoding to reflect best practices.</change>
 			<change when="2016-04-19" who="Lisa Cerrato">Review of CTS and EpiDoc conversions; minor changes.</change>
 			<change when="2016-03-11" who="Zach Himes">Converted section milestones to divs. Moved some sections that weren't in the correct locations</change>
@@ -114,8 +125,8 @@
 	
 	
 	<text xml:lang="lat">
-	<body>
-	<div type="edition" xml:lang="lat" n="urn:cts:latinLit:phi0474.phi011.perseus-lat2" subtype="edition">
+	<body xml:base="urn:cts:latinLit:phi0474.phi011.perseus-lat2">
+		<div type="edition" xml:lang="lat" n="urn:cts:latinLit:phi0474.phi011.perseus-lat2">
 	<head rend="align(center)">Orationes de Lege Agraria</head>
 	
 <div type="textpart" subtype="speech" xml:base="urn:cts:latinLit:phi0474.phi011.perseus-lat2" n="1"> 
@@ -163,7 +174,7 @@
 <p rend="align(indent)"><milestone n="9" unit="chapter"/> <reg>quam</reg> ob rem, per deos immortalis! conligite vos, tribuni plebis, deserite eos a quibus, nisi prospicitis, brevi tempore deseremini, conspirate nobiscum, consentite cum bonis, communem rem publicam communi studio atque amore defendite. <reg>multa</reg> sunt occulta rei publicae volnera, multa nefariorum civium perniciosa consilia; nullum externum periculum est, non rex, non gens ulla, non natio pertimescenda est; inclusum malum, intestinum ac domesticum est. <reg>huic</reg> pro se quisque nostrum mederi atque hoc omnes sanare velle debemus. </p></div> 
 <div type="textpart" subtype="section" xml:base="urn:cts:latinLit:phi0474.phi011.perseus-lat2:1" n="27"><p><reg>erratis</reg>, si senatum probare ea quae dicuntur a me putatis, populum autem esse in alia voluntate. <reg>omnes</reg> qui se incolumis volent sequentur auctoritatem consulis soluti a cupiditatibus, liberi a delictis, cauti in periculis, non timidi in contentionibus. <reg>quod</reg> si qui vestrum spe ducitur se posse turbulenta ratione honori velificari suo, primum me consule id sperare desistat, deinde habeat me ipsum sibi documento, quem equestri ortum loco consulem videt, quae vitae via facillime viros bonos ad honorem dignitatemque perducat. <reg>quod</reg> si vos vestrum mihi studium, patres conscripti, ad communem dignitatem defendendam profitemini, perficiam profecto, id quod maxime res publica desiderat, ut huius ordinis auctoritas, quae apud maiores nostros fuit, eadem nunc longo intervallo rei publicae restituta esse videatur.</p></div> </div>
 			
-<div type="textpart" xml:base="urn:cts:latinLit:phi0474.phi011.perseus-lat2" n="2"> 
+<div type="textpart" subtype="speech" xml:base="urn:cts:latinLit:phi0474.phi011.perseus-lat2" n="2"> 
 <head rend="align(center)">DE LEGE AGRARIA ORATIO SECVNDA CONTRA P. SERVILIVM RVLLVM TR. PLEB. AD POPVLVM</head> 
 
 <div type="textpart" subtype="section" xml:base="urn:cts:latinLit:phi0474.phi011.perseus-lat2:2" n="1"><p rend="align(indent)"><milestone n="1" unit="chapter"/><reg>est</reg> hoc in more positum, Quirites, institutoque maiorum, ut ei qui beneficio vestro imagines familiae suae consecuti sunt eam primam habeant contionem, qua gratiam benefici vestri cum suorum laude coniungant. <reg>qua</reg> in oratione non nulli aliquando digni maiorum loco reperiuntur, plerique autem hoc perficiunt ut tantum maioribus eorum debitum esse videatur, unde etiam quod posteris solveretur redundaret. <reg>mihi</reg>, Quirites, apud vos de meis maioribus dicendi facultas non datur, non quo non tales fuerint qualis nos illorum sanguine creatos disciplinisque institutos videtis, sed quod laude populari atque honoris vestri luce caruerunt. </p></div> 
@@ -171,7 +182,7 @@
 <div type="textpart" subtype="section" xml:base="urn:cts:latinLit:phi0474.phi011.perseus-lat2:2" n="3"><p rend="align(indent)"><reg>me</reg> perlongo intervallo prope memoriae temporumque nostrorum primum hominem novum consulem fecistis et eum locum quem nobilitas praesidiis firmatum atque omni ratione obvallatum tenebat me duce rescidistis virtutique in posterum patere voluistis. <reg>neque</reg> me tantum modo consulem, quod est ipsum per sese amplissimum, sed ita fecistis quo modo pauci nobiles in hac civitate consules facti sunt, novus ante me nemo. 
 <milestone n="2" unit="chapter"/><reg>nam</reg> profecto, si recordari volueritis de novis hominibus, reperietis eos qui sine repulsa consules facti sunt diuturno labore atque aliqua occasione esse factos, cum multis annis post petissent quam praetores fuissent, aliquanto serius quam per aetatem ac per leges liceret; qui autem anno suo petierint, sine repulsa non esse factos; me esse unum ex omnibus novis hominibus de quibus meminisse possimus, qui consulatum petierim cum primum licitum sit, consul factus sim cum primum petierim, ut vester honos ad mei temporis diem petitus, non ad alienae petitionis occasionem interceptus, nec diuturnis precibus efflagitatus, sed dignitate impetratus esse videatur.</p></div> 
 <div type="textpart" subtype="section" xml:base="urn:cts:latinLit:phi0474.phi011.perseus-lat2:2" n="4"><p><reg>est</reg>illud amplissimum quod paulo ante commemoravi, Quirites, quod hoc honore ex novis hominibus primum me multis post annis adfecistis, quod prima petitione, quod anno meo, sed tamen magnificentius atque ornatius esse illo nihil potest, quod meis comitiis non tabellam vindicem tacitae libertatis, sed vocem vivam prae vobis indicem vestrarum erga me voluntatum ac studiorum tulistis. <reg>itaque</reg> me non extrema diribitio suffragiorum, sed primi illi vestri concursus, neque singulae voces praeconum, sed una vox universi populi Romani consulem declaravit.</p></div> 
-<div type="textpart" subtype="section" xml:base="urn:cts:latinLit:phi0474.phi011.perseus-lat2:2" n="5"><p><reg>hoc</reg> ego tam insigne, tam singulare vestrum beneficium,Quirites, cum ad animi mei fructum atque laetitiam duco esse permagnum, tum ad curam sollicitudinemque multo magis. <reg>versantur</reg> enim, Quirites, in animo meo multae et graves cogitationes quae mihi nullam partem neque diurnae neque nocturnae quietis impertiunt, primum tuendi consulatus, quae cum omnibus est difficilis et magna ratio, tum vero mihi praeter ceteros cuius errato nulla venia, recte facto exigua laus et ab invitis expressa proponitur; non dubitanti fidele consilium, non laboranti certum subsidium nobilitatis ostenditur.</p></div> 
+<div type="textpart" subtype="section" xml:base="urn:cts:latinLit:phi0474.phi011.perseus-lat2:2" n="5"><p><reg>hoc</reg> ego tam insigne, tam singulare vestrum beneficium, Quirites, cum ad animi mei fructum atque laetitiam duco esse permagnum, tum ad curam sollicitudinemque multo magis. <reg>versantur</reg> enim, Quirites, in animo meo multae et graves cogitationes quae mihi nullam partem neque diurnae neque nocturnae quietis impertiunt, primum tuendi consulatus, quae cum omnibus est difficilis et magna ratio, tum vero mihi praeter ceteros cuius errato nulla venia, recte facto exigua laus et ab invitis expressa proponitur; non dubitanti fidele consilium, non laboranti certum subsidium nobilitatis ostenditur.</p></div> 
 
 <div type="textpart" subtype="section" xml:base="urn:cts:latinLit:phi0474.phi011.perseus-lat2:2" n="6"><p><milestone n="3" unit="chapter"/>
  <reg>quod</reg> si solus in discrimen aliquod adducerer, ferrem, Quirites, animo aequiore; sed mihi videntur certi homines, si qua in re me non modo consilio verum etiam casu lapsum esse arbitrabuntur, vos universos qui me antetuleritis nobilitati vituperaturi. <reg>mihi</reg> autem, Quirites, omnia potius perpetienda esse duco quam non ita gerendum consulatum ut in omnibus meis factis atque consiliis vestrum de me factum consiliumque laudetur. <reg>accedit</reg> etiam ille mihi summus labor ac difficillima ratio consulatus gerendi, quod non eadem mihi qua superioribus consulibus lege et condicione utendum esse decrevi, qui aditum huius loci conspectumque vestrum partim magno opere fugerunt, partim non vehementer secuti sunt. <reg>ego</reg> autem non solum hoc in loco dicam ubi est id dictu facillimum, sed in ipso senatu in quo esse locus huic voci non videbatur popularem me futurum esse consulem prima illa mea oratione Kalendis Ianuariis dixi. </p></div> 
@@ -302,7 +313,7 @@ Vt vero totam Italiam suis praesidiis obsidere atque occupare cogitet, quaeso, Q
 <div type="textpart" subtype="section" xml:base="urn:cts:latinLit:phi0474.phi011.perseus-lat2:2" n="89"><p><milestone n="33" unit="chapter"/>
  <reg>videte</reg> quantum intervallum sit interiectum inter maiorum nostrorum consilia et inter istorum hominum dementiam. <reg>illi</reg> Capuam receptaculum aratorum, nundinas rusticorum, cellam atque horreum Campani agri esse voluerunt, hi expulsis aratoribus, effusis ac dissipatis fructibus vestris eandem Capuam sedem novae rei publicae constituunt, molem contra veterem rem publicam comparant. <reg>quod</reg> si maiores nostri existimassent quemquam in tam inlustri imperio et tam praeclara populi Romani disciplina <add>M.</add> Bruti aut P. Rulli similem futurum —hos enim nos duos adhuc vidimus qui hanc rem publicam Capuam totam transferre vellent—profecto nomen illius urbis non reliquissent. </p></div> 
 <div type="textpart" subtype="section" xml:base="urn:cts:latinLit:phi0474.phi011.perseus-lat2:2" n="90"><p><reg>verum</reg> arbitrabantur Corinthi et Carthagini, etiam si senatum et magistratus sustulissent agrumque civibus ademissent, tamen non defore qui illa restituerent atque qui ante omnia commutarent quam nos audire possemus; hic vero in oculis senatus populique Romani nihil posse exsistere quod non ante exstingui atque opprimi posset quam plane exortum <add>esset</add> ac natum. <reg>neque</reg> vero ea res fefellit homines divina mente et consilio praeditos. <reg>nam</reg> post Q. Fulvium Q. Fabium consules, quibus consulibus Capua devicta atque capta est, nihil est in illa urbe contra hanc rem publicam non dico factum, sed nihil omnino est cogitatum. <reg>multa</reg> postea bella gesta cum regibus, Philippo, Antiocho, Persa, Pseudophilippo, Aristonico, Mithridate et ceteris; multa praeterea bella gravia, Carthaginiense <num rend="smallcaps">iii</num>, Corinthium, Numantinum; multae in hac re publica seditiones domesticae quas praetermitto; bella cum sociis, Fregellanum, Marsicum; quibus omnibus domesticis externisque bellis Capua non modo non obfuit sed opportunissimam se nobis praebuit et ad bellum instruendum et ad exercitus ornandos et tectis ac sedibus suis recipiendos. </p></div> 
-<div type="textpart" subtype="section" xml:base="urn:cts:latinLit:phi0474.phi011.perseus-lat2:2" n="91"><p> <reg>homines</reg> non inerant in urbe qui malis contionibus,turbulentis senatus consultis, iniquis imperiis rem publicam miscerent et rerum novarum causam aliquam quaererent. <reg>neque</reg> enim contionandi potestas erat cuiquam nec consili capiendi publici; non gloriae cupiditate efferebantur, propterea quod, ubi honos publice non est, ibi gloriae cupiditas esse non potest; non contentione, non ambitione discordes. <reg>nihil</reg> enim supererat de quo certarent, nihil quod contra peterent, nihil ubi dissiderent. <reg>itaque</reg> illam Campanam adrogantiam atque intolerandam ferociam ratione et consilio maiores nostri ad inertissimum ac desidiosissimum otium perduxerunt. <reg>sic</reg> et crudelitatis infamiam effugerunt quod urbem ex Italia pulcherrimam non sustulerunt, et multum in posterum providerunt quod nervis urbis omnibus exsectis urbem ipsam solutam ac debilitatam reliquerunt.</p></div> 
+<div type="textpart" subtype="section" xml:base="urn:cts:latinLit:phi0474.phi011.perseus-lat2:2" n="91"><p> <reg>homines</reg> non inerant in urbe qui malis contionibus, turbulentis senatus consultis, iniquis imperiis rem publicam miscerent et rerum novarum causam aliquam quaererent. <reg>neque</reg> enim contionandi potestas erat cuiquam nec consili capiendi publici; non gloriae cupiditate efferebantur, propterea quod, ubi honos publice non est, ibi gloriae cupiditas esse non potest; non contentione, non ambitione discordes. <reg>nihil</reg> enim supererat de quo certarent, nihil quod contra peterent, nihil ubi dissiderent. <reg>itaque</reg> illam Campanam adrogantiam atque intolerandam ferociam ratione et consilio maiores nostri ad inertissimum ac desidiosissimum otium perduxerunt. <reg>sic</reg> et crudelitatis infamiam effugerunt quod urbem ex Italia pulcherrimam non sustulerunt, et multum in posterum providerunt quod nervis urbis omnibus exsectis urbem ipsam solutam ac debilitatam reliquerunt.</p></div> 
 
 <div type="textpart" subtype="section" xml:base="urn:cts:latinLit:phi0474.phi011.perseus-lat2:2" n="92"><p><milestone n="34" unit="chapter"/>
  <reg>haec</reg> consilia maiorum M. Bruto, ut antea dixi, reprehendenda et P. Rullo visa sunt; neque te, P. Rulle, omina illa M. Bruti atque auspicia a simili furore deterrent. <reg>nam</reg> et ipse qui deduxit, et qui magistratum Capuae illo creante ceperunt, et qui aliquam partem illius deductionis, honoris, muneris attigerunt, omnis acerbissimas impiorum poenas pertulerunt. <reg>et</reg> quoniam <add>M.</add> Bruti atque illius temporis feci mentionem, commemorabo id quod egomet vidi, cum venissem Capuam colonia iam deducta L. Considio et Sex. Saltio, quem ad modum ipsi loquebantur, <q rend="single">praetoribus,</q> ut intellegatis quantam locus ipse adferat superbiam, quae paucis diebus quibus illo colonia deducta est perspici atque intellegi potuit.</p></div> 
@@ -321,7 +332,7 @@ Vt vero totam Italiam suis praesidiis obsidere atque occupare cogitet, quaeso, Q
 <div type="textpart" subtype="section" xml:base="urn:cts:latinLit:phi0474.phi011.perseus-lat2:2" n="102"><p><reg>ex</reg> quo intellegi, Quirites, potest nihil esse tam populare quam id quod ego vobis in hunc annum consul popularis adfero, pacem, tranquillitatem, otium. <reg>quae</reg> nobis designatis timebatis, ea ne accidere possent consilio meo ac ratione provisa sunt. <reg>non</reg> modo vos eritis in otio qui semper esse volueratis, verum etiam istos quibus odio est otium quietissimos atque otiosissimos reddam. <reg>etenim</reg> illis honores, potestates, divitiae ex tumultu atque ex dissensionibus civium comparari solent; vos, quorum gratia in suffragiis consistit, libertas in legibus, ius in iudiciis et aequitate magistratuum, res familiaris in pace, omni ratione otium retinere debetis. </p></div> 
 <div type="textpart" subtype="section" xml:base="urn:cts:latinLit:phi0474.phi011.perseus-lat2:2" n="103"><p><reg>nam</reg> si ei qui propter desidiam in otio vivunt, tamen in sua turpi inertia capiunt voluptatem ex ipso otio, quam vos fortunati eritis, si <add>in</add> hoc statu quem habetis vestra non ignavia quaesitum, sed virtute partum, otium tenueritis, Quirites! <reg>ego</reg> ex concordia quam mihi constitui cum conlega, invitissimis eis hominibus qui nos in consulatu inimicos esse et fore aiebant, providi omnibus, prospexi annonae, revocavi fidem, tribunis plebis denuntiavi <add>ne</add> quid turbulenti me consule conflarent. <reg>summum</reg> et firmissimum est illud communibus fortunis praesidium, Quirites, ut, qualis vos hodierno die maxima contione mihi pro salute vestra praebuistis, talis reliquis temporibus rei publicae praebeatis. <reg>promitto</reg>, recipio, polliceor hoc vobis atque confirmo, me esse perfecturum ut iam tandem illi qui honori inviderunt meo tamen vos universos in consule deligendo plurimum vidisse fateantur.</p></div> </div>
 			
-<div type="textpart" xml:base="urn:cts:latinLit:phi0474.phi011.perseus-lat2" n="3"> 
+<div type="textpart" subtype="speech" xml:base="urn:cts:latinLit:phi0474.phi011.perseus-lat2" n="3"> 
 <head rend="align(center)">DE LEGE AGRARIA ORATIO TERTIA CONTRA P. SERVILIVM RVLLVM TR. PLEB. AD POPVLVM</head> 
 
 <div type="textpart" subtype="section" xml:base="urn:cts:latinLit:phi0474.phi011.perseus-lat2:3" n="1"><p rend="align(indent)"><milestone n="1" unit="chapter"/>Commodius fecissent tribuni plebis, Quirites, si, quae apud vos de me deferunt, ea coram potius me praesente dixissent; nam et aequitatem vestrae disceptationis et consuetudinem superiorum et ius suae potestatis retinuissent. <reg>sed</reg> quoniam adhuc praesens certamen contentionemque fugerunt, nunc, si videtur eis, in meam contionem prodeant et, quo provocati a me venire noluerunt, revocati saltem revertantur. </p></div> 
